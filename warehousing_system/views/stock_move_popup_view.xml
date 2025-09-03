@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- INHERIT DEFAULT STOCK MOVE FORM - SIMPLIFIED -->
+    <record id="view_stock_move_popup_form" model="ir.ui.view">
+        <field name="name">warehousing.stock.move.popup.form</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock.view_move_form"/>
+        <field name="arch" type="xml">
+                   <!-- ENSURE company_id is available for validation -->
+                   <xpath expr="//field[@name='company_id']" position="attributes">
+                       <attribute name="invisible">0</attribute>
+                   </xpath>
+                   
+                   <!-- ADD CUSTOM FIELDS GROUP -->
+                   <xpath expr="//group[@name='main_grp']" position="after">
+                       <group string="CUSTOM DIMENSIONS &amp; TOTALS" name="custom_dimensions_group" col="4">
+                           <field name="unit_length_mtr"/>
+                           <field name="unit_width_mtr"/> 
+                           <field name="unit_height_mtr"/>
+                           <field name="unit_weight_kg"/>
+                           <field name="total_weight_kg" readonly="1"/>
+                           <field name="total_area_m2" readonly="1"/>
+                           <field name="total_volume_m3" readonly="1"/>
+                           <field name="item_classification_dangerous"/>
+                       </group>
+                   </xpath>
+                   
+                   <!-- ADD MOVE LINES TABLE TO POPUP -->
+                   <xpath expr="//sheet" position="inside">
+                       <notebook>
+                           <page string="DETAILED OPERATIONS">
+                               <field name="move_line_ids">
+                                   <tree editable="bottom">
+                                       <field name="product_id" readonly="1"/>
+                                       <field name="location_id" readonly="1"/>
+                                       <field name="location_dest_id" readonly="1"/>
+                                       <field name="quantity"/>
+                                       <field name="product_uom_id" readonly="1"/>
+                                       <!-- OUR CUSTOM TOTAL FIELDS -->
+                                       <field name="total_weight_from_move" string="Total Weight (kg)" optional="show"/>
+                                       <field name="total_area_from_move" string="Total Area (m²)" optional="show"/>
+                                       <field name="total_volume_from_move" string="Total Volume (m³)" optional="show"/>
+                                   </tree>
+                               </field>
+                           </page>
+                       </notebook>
+                   </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <!-- STOCK.MOVE FORM DEBUG MESSAGES REMOVED - CLEAN IMPLEMENTATION -->
+
+    <!-- STOCK.PICKING FORM MODIFICATIONS REMOVED - KEEPING ORIGINAL ODOO FORM -->
+
+    <record id="view_stock_move_tree_custom" model="ir.ui.view">
+            <field name="name">stock.move.tree.custom</field>
+            <field name="model">stock.move</field>
+            <field name="arch" type="xml">
+                <tree string="🔥🔥 CUSTOM WIDGET TREE 🔥🔥" 
+                      js_class="custom_stock_move_list"
+                      decoration-muted="state == 'cancel' or (state == 'done' and is_locked == True)">
+                    
+                    <field name="is_locked" column_invisible="True"/>
+
+                    <field name="product_id" required="1"/>
+                    <field name="description_picking" string="Description"/>
+                    
+                    <field name="picking_id" string="Inventory Record"/>
+                    <field name="state"/>
+                    
+                    <field name="product_uom_qty" string="Quantity"/>
+                    <field name="product_uom" string="Unit"/>
+
+                    <field name="item_classification_critical" optional="show"/>
+                    <field name="item_classification_dangerous" optional="show"/>
+                    <field name="item_classification_temperature" optional="show"/>
+                    
+                    <field name="location_id" optional="show"/>
+                    <field name="location_dest_id" optional="show"/>
+
+                    <button name="action_open_picking" string="View Picking" type="object" class="btn-secondary"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_stock_move_tree_view" model="ir.actions.act_window">
+            <field name="name">Stock Items</field>
+            <field name="res_model">stock.move</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_stock_move_tree_custom"/>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No stock items found.
+                </p>
+            </field>
+        </record>
+
+    <!-- STOCK MOVE LINE TABLE - ADD OUR TOTAL FIELDS -->
+    <record id="view_stock_move_line_warehousing_tree_extend" model="ir.ui.view">
+      <field name="name">stock.move.line.tree.extend</field>
+      <field name="model">stock.move.line</field>
+      <field name="inherit_id" ref="stock.view_stock_move_line_detailed_operation_tree"/>
+      <field name="arch" type="xml">
+        <!-- Add our custom total fields to the table -->
+        <xpath expr="//field[@name='quantity']" position="after">
+          <field name="total_weight_from_move" string="💪 Total Weight (kg)" optional="show"/>
+          <field name="total_area_from_move" string="📐 Total Area (m²)" optional="show"/>
+          <field name="total_volume_from_move" string="📦 Total Volume (m³)" optional="show"/>
+        </xpath>
+        
+        <!-- Test: Add visible test field -->
+        <xpath expr="//field[@name='product_id']" position="after">
+          <field name="length_mtr" string="🔥 Test Length" optional="show"/>
+        </xpath>
+      </field>
+    </record>
+
+    <!-- <record id="view_stock_move_form_dispatch_override" model="ir.ui.view">
+        <field name="name">stock.move.form.dispatch.override</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='location_id']" position="attributes">
+                <attribute name="string">Pick From</attribute>
+                <attribute name="modifiers">
+                    {'readonly': [('picking_type_id.code','!=','outgoing')]}
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='location_dest_id']" position="attributes">
+                <attribute name="modifiers">
+                    {'invisible': [('picking_type_id.code','=','outgoing')]}
+                </attribute>
+            </xpath>
+        </field>
+    </record> -->
+
+    <record id="uom_uom_form_view_inherit_make_type_editable" model="ir.ui.view">
+      <field name="name">uom.uom.form.inherit.editable.type</field>
+      <field name="model">uom.uom</field>
+      <field name="inherit_id" ref="uom.product_uom_form_view"/>
+      <field name="arch" type="xml">
+          <xpath expr="//field[@name='uom_type']" position="attributes">
+              <attribute name="readonly">0</attribute>
+          </xpath>
+      </field>
+  </record>
+
+
+
+
+
+
+  </data>
+</odoo>

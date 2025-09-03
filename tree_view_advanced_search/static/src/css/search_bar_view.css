@@ -1,0 +1,411 @@
+/* Compact filter input styles */
+.search-input-compact {
+    border: 1px solid #d6d8db;
+    padding: 2px;
+    display: inline-block;
+    border-radius: 4px;
+    background-color: #f8f9fa;
+    max-height: 30px;
+    overflow: hidden;
+    width: 100%;
+    min-width: 80px;
+    max-width: 150px;
+}
+.search-input-compact::-webkit-scrollbar {
+    display: none;
+}
+.input_data_compact {
+    border: none;
+    outline: none;
+    padding: 2px 4px;
+    font-size: 11px;
+    background-color: #f8f9fa;
+    color: #495057;
+    width: 100%;
+    height: 22px;
+    max-width: 140px;
+}
+.input_data_compact::placeholder {
+    color: #adb5bd !important;
+    font-weight: 300 !important;
+    opacity: 0.6 !important;
+}
+.dp-class-compact {
+    height: 32px !important;
+    margin-bottom: 2px;
+    border-radius: 4px;
+    font-size: 11px !important;
+    min-width: 120px;
+}
+
+/* Compact dropdown button styling */
+.dp-class-compact .btn {
+    height: 32px !important;
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+    border: 1px solid #d6d8db !important;
+    background-color: #f8f9fa !important;
+    color: #495057 !important;
+    border-radius: 4px !important;
+}
+
+.dp-class-compact .btn:hover {
+    background-color: #e9ecef !important;
+    border-color: #adb5bd !important;
+}
+
+/* Dropdown icon styling */
+.dp-class-compact .fa-filter {
+    font-size: 10px !important;
+    margin-right: 6px !important;
+}
+
+/* Dropdown caret */
+.dp-class-compact .dropdown-toggle::after {
+    font-size: 10px !important;
+}
+
+/* Legacy styles for backward compatibility */
+.search-input {
+    border: 1px solid #ccc;
+    padding: 5px;
+    display: inline-block;
+    border-radius: 5px;
+    background-color: #E7E8ED;
+    max-height: 71px;
+    overflow: auto;
+}
+.search-input::-webkit-scrollbar {
+    display: none;
+}
+.input_data {
+    border: none;
+    outline: none;
+    padding: 5px;
+    font-size: 16px;
+    background-color: #E7E8ED;
+}
+.dp-class {
+    height: 48px;
+    margin-bottom: 5px;
+    border-radius: 9px;
+}
+.fa-search {
+    margin-top: 12px;
+    margin-left: -16px;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 12px;
+}
+.search-input-compact .fa-search {
+    margin-top: 12px;
+    margin-left: -16px;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 11px;
+}
+.fa-close {
+    margin-left: 5px;
+    color: #f50505;
+}
+.tag {
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    padding: 2px 5px;
+    margin-top: 2px;
+    margin-right: 5px;
+    display: inline-flex;
+    align-items: center;
+}
+.tag-remove {
+    cursor: pointer;
+    margin-left: 5px;
+    color: #777;
+    font-weight: bold;
+}
+/* Compact date input styling */
+.date-input {
+     border: 1px solid #d6d8db;
+     font-size: 12px;
+     height: 32px;
+     background-color: #f8f9fa;
+     padding-left: 8px;
+     padding-top: 6px;
+     margin-left: 2px;
+     border-radius: 4px;
+     margin-top: -8px;
+     color: #495057;
+}
+
+/* Date range container styling */
+.o_field_date_range {
+    display: flex !important;
+    gap: 4px !important;
+    align-items: center !important;
+}
+
+/* Individual date inputs in range */
+.o_field_date_range input[type="date"] {
+    border: 1px solid #d6d8db !important;
+    font-size: 11px !important;
+    height: 28px !important;
+    background-color: #f8f9fa !important;
+    padding: 4px 6px !important;
+    border-radius: 4px !important;
+    color: #495057 !important;
+    width: 110px !important;
+}
+
+/* Date range separator */
+.o_field_date_range .o_field_date_range_separator {
+    font-size: 11px !important;
+    color: #6c757d !important;
+    margin: 0 2px !important;
+}
+
+/* DateRange component in filters */
+.filter-input-cell .o_field_widget {
+    width: 100% !important;
+}
+
+.filter-input-cell .o_datepicker {
+    width: 100% !important;
+}
+
+.filter-input-cell .o_datepicker_input {
+    height: 28px !important;
+    font-size: 11px !important;
+    padding: 4px 6px !important;
+    border: 1px solid #d6d8db !important;
+    background-color: #f8f9fa !important;
+    border-radius: 4px !important;
+}
+
+/* DateRange specific styling in advanced search */
+.advanced-search-filter-row .DateRange {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 2px !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+.advanced-search-filter-row .DateRange input {
+    height: 22px !important;
+    font-size: 11px !important;
+    padding: 2px 4px !important;
+    border: 1px solid #d6d8db !important;
+    background-color: #f8f9fa !important;
+    border-radius: 2px !important;
+    color: #495057 !important;
+    width: 45% !important;
+    max-width: 65px !important;
+    box-sizing: border-box !important;
+}
+
+.advanced-search-filter-row .DateRange span {
+    font-size: 6px !important;
+    color: #6c757d !important;
+    margin: 0 !important;
+    text-align: center !important;
+    flex-shrink: 0 !important;
+    line-height: 1 !important;
+}
+
+/* Make sure date range fits in column */
+.advanced-search-filter-row th {
+    vertical-align: middle !important;
+    padding: 2px 4px !important;
+    text-align: center !important;
+    height: 32px !important;
+}
+.arrow{
+    padding-bottom: 15px;
+    padding-left: 2px;
+}
+/* Small icon controls - positioned on left */
+.filter-controls-left {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    padding: 6px 12px;
+    min-width: 80px; /* More space for proper icon positioning */
+    justify-content: flex-start;
+}
+
+/* Toggle icon - always visible */
+.filter-toggle-icon {
+    font-size: 14px;
+    color: #6c757d;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 4px;
+    border-radius: 3px;
+}
+.filter-toggle-icon:hover {
+    color: #007bff;
+    background-color: #f1f3f5;
+    transform: scale(1.1);
+}
+
+/* Reset icon - hidden by default */
+.filter-reset-icon {
+    font-size: 14px;
+    color: #dc3545;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 4px;
+    border-radius: 3px;
+    margin-left: 16px;  /* Even more spacing from toggle icon */
+    margin-right: 12px; /* More space before filters */
+}
+.filter-reset-icon:hover {
+    color: #c82333;
+    background-color: #f8d7da;
+    transform: scale(1.1);
+}
+
+/* Hidden state */
+.hidden {
+    display: none !important;
+}
+
+/* Filter inputs cells - clean and simple */
+.filter-input-cell {
+    padding: 4px 6px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    height: 32px !important;
+}
+
+.filter-input-cell.hidden {
+    display: none !important;
+}
+
+/* Filter inputs row */
+.advanced-search-filter-row {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+}
+
+/* CENTER ALIGN ALL TREE VIEW HEADERS */
+.o_list_view thead th {
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+.o_list_view thead th.o_list_record_selector {
+    text-align: center !important;
+}
+
+.o_list_view thead th span {
+    text-align: center !important;
+    display: block !important;
+    width: 100% !important;
+    justify-content: center !important;
+}
+
+/* Center align column header text and make it flex */
+.o_list_view thead th .o_column_sortable {
+    justify-content: center !important;
+    display: flex !important;
+    align-items: center !important;
+    text-align: center !important;
+    width: 100% !important;
+}
+
+/* Center the header content properly */
+.o_list_view thead th .o_column_sortable span {
+    text-align: center !important;
+    width: 100% !important;
+    display: block !important;
+}
+
+/* Force center alignment on header labels */
+.o_list_view thead th label {
+    text-align: center !important;
+    width: 100% !important;
+    display: block !important;
+    margin: 0 !important;
+}
+
+/* Center any header text content */
+.o_list_view thead th .o_list_button {
+    text-align: center !important;
+    width: 100% !important;
+    justify-content: center !important;
+}
+
+/* Force center alignment on header buttons and links */
+.o_list_view thead th button,
+.o_list_view thead th a {
+    text-align: center !important;
+    width: 100% !important;
+    justify-content: center !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Center the sort icons with text */
+.o_list_view thead th .fa {
+    margin: 0 auto !important;
+}
+
+/* Override any left/right alignments in headers */
+.o_list_view thead th * {
+    text-align: center !important;
+}
+
+/* Specific override for field labels in headers */
+.o_list_view thead th .o_list_table_head {
+    text-align: center !important;
+    justify-content: center !important;
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+
+/* CENTER ALIGN ALL TREE VIEW DATA CONTENT */
+.o_list_view tbody td {
+    text-align: center !important;
+}
+
+.o_list_view tbody td.o_list_record_selector {
+    text-align: center !important;
+}
+
+.o_list_view tbody td .o_field_widget {
+    text-align: center !important;
+    justify-content: center !important;
+}
+
+/* Center align specific field widgets */
+.o_list_view tbody td .o_field_many2many_tags {
+    justify-content: center !important;
+}
+
+.o_list_view tbody td .badge {
+    margin: 0 auto !important;
+    display: inline-block !important;
+}
+
+/* Center align text content in cells */
+.o_list_view tbody td span,
+.o_list_view tbody td div {
+    text-align: center !important;
+}
+
+/* Legacy button styles for backward compatibility */
+.btn-outline-danger {
+    border-radius: 5px;
+    font-size: 12px;
+    padding: 4px 8px;
+    margin: 2px;
+    background-color: #fff;
+}
+.btn-outline-danger:hover {
+    background-color: #dc3545;
+    color: white;
+}
